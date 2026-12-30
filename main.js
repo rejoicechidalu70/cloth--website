@@ -61,6 +61,67 @@ bannerContent.forEach(item => {
     banner.appendChild(duplicateNode);
 });
 
+const basicTopNames = [
+    "Supplied Basic Top 1",
+    "Supplied Basic Top 2",
+    "Supplied Basic Top 3",
+    "Supplied Basic Top 4",
+    "Supplied Basic Top 5",
+    "Supplied Basic Top 6",
+    "Supplied Basic Top 7",
+    "Supplied Basic Top 8",
+    "Supplied Basic Top 9",
+    "Supplied Basic Top 10",
+    "Supplied Basic Top 11",
+    "Supplied Basic Top 12",
+    "Supplied Basic Top 13",
+    "Supplied Basic Top 14",
+    "Supplied Basic Top 15",
+    "Supplied Basic Top 16",
+];
+
+const basicTopGrid = document.querySelector("#basic-top-grid");
+
+if (basicTopGrid) {
+    basicTopGrid.innerHTML = basicTopNames.map((name, index) => `
+        <div class="arrival__card">
+            <div class="arrival__image">
+                <img src="public/images/basic-tops/top-${String(index + 1).padStart(2, "0")}.png" alt="${name}">
+            </div>
+            <div class="arrival__content">
+                <div>
+                    <h4>${name}</h4>
+                    <p class="product__category">For Women</p>
+                    <p class="price">₦3,000</p>
+                </div>
+            </div>
+            <div class="product__options">
+                <div class="options__group">
+                    <label>Size:</label>
+                    <div class="size__options">
+                        <button class="size-btn" data-size="XS">XS</button>
+                        <button class="size-btn" data-size="S">S</button>
+                        <button class="size-btn" data-size="M">M</button>
+                        <button class="size-btn" data-size="L">L</button>
+                        <button class="size-btn" data-size="XL">XL</button>
+                    </div>
+                </div>
+                <div class="options__group">
+                    <label>Colour:</label>
+                    <div class="color__options">
+                        <button class="color-btn" data-color="#000000" style="background-color: #000000;" title="Black"></button>
+                        <button class="color-btn" data-color="#FF0000" style="background-color: #FF0000;" title="Red"></button>
+                        <button class="color-btn" data-color="#0000FF" style="background-color: #0000FF;" title="Blue"></button>
+                        <button class="color-btn" data-color="#FFFFFF" style="background-color: #FFFFFF; border: 1px solid #ccc;" title="White"></button>
+                        <button class="color-btn" data-color="#FFA500" style="background-color: #FFA500;" title="Orange"></button>
+                    </div>
+                </div>
+                <button class="btn add-to-cart-btn" data-product="${name}" data-price="3000">ADD TO CART</button>
+            </div>
+        </div>
+    `).join("");
+}
+
 revealElement(".arrival__card", {
     ...scrollRevealOption,
     interval:500,
